@@ -155,6 +155,7 @@ input, select, textarea {
 .login-logo { display: block; width: 64px; height: 64px; margin: 0 auto 1rem; border-radius: 50%; }
 .back-to-site-link { display: block; text-align: center; margin-top: 1.25rem; font-size: .85rem; color: var(--muted); text-decoration: none; }
 .back-to-site-link:hover { color: var(--brand); text-decoration: underline; }
+.forgot-password-link { display: block; text-align: center; margin-top: 1rem; }
 
 /* Bulk bar ------------------------------------------------------------------- */
 .bulk-bar { display: flex; align-items: center; gap: .6rem; background: #ece7f3; padding: .6rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: .85rem; }

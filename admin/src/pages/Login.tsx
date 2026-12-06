@@ -73,8 +73,7 @@ export function Login() {
         </button>
         <button
           type="button"
-          className="btn-link"
-          style={{ marginTop: '.75rem' }}
+          className="btn-link forgot-password-link"
           onClick={handleForgotPassword}
           disabled={sendingReset || !configured}
         >

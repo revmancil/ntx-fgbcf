@@ -9,8 +9,14 @@ interface AuthContextValue {
   roleError: string | null
   loading: boolean
   configured: boolean
+  /** True once Supabase fires a PASSWORD_RECOVERY event (the user clicked a
+   *  "reset password" email link) — the app shows the Set New Password
+   *  screen over everything else until this clears. */
+  recovery: boolean
   signIn: (email: string, password: string) => Promise<string | null>
   signOut: () => Promise<void>
+  sendPasswordReset: (email: string) => Promise<string | null>
+  updatePassword: (newPassword: string) => Promise<string | null>
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined)
@@ -20,6 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<AdminRole | null>(null)
   const [roleError, setRoleError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [recovery, setRecovery] = useState(false)
 
   async function loadRole(userId: string) {
     const { data, error } = await supabase
@@ -48,7 +55,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false)
     })
 
-    const { data: listener } = supabase.auth.onAuthStateChange(async (_event, newSession) => {
+    const { data: listener } = supabase.auth.onAuthStateChange(async (event, newSession) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true)
       setSession(newSession)
       if (newSession) {
         await loadRole(newSession.user.id)
@@ -69,8 +77,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut()
   }
 
+  async function sendPasswordReset(email: string): Promise<string | null> {
+    const { error } = await supabase.auth.resetPasswordForEmail(email)
+    return error ? error.message : null
+  }
+
+  async function updatePassword(newPassword: string): Promise<string | null> {
+    const { error } = await supabase.auth.updateUser({ password: newPassword })
+    if (error) return error.message
+    setRecovery(false)
+    return null
+  }
+
   return (
-    <AuthContext.Provider value={{ session, role, roleError, loading, configured: isSupabaseConfigured, signIn, signOut }}>
+    <AuthContext.Provider
+      value={{
+        session,
+        role,
+        roleError,
+        loading,
+        configured: isSupabaseConfigured,
+        recovery,
+        signIn,
+        signOut,
+        sendPasswordReset,
+        updatePassword,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   )

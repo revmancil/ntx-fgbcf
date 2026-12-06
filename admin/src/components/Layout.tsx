@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { ChangePasswordModal } from './ChangePasswordModal'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', end: true },
@@ -14,6 +16,7 @@ const NAV_ITEMS = [
 
 export function Layout() {
   const { role, signOut } = useAuth()
+  const [changingPassword, setChangingPassword] = useState(false)
 
   return (
     <div className="app-shell">
@@ -41,6 +44,9 @@ export function Layout() {
         </nav>
         <div className="sidebar-footer">
           <div className="role-badge">{role?.replace('_', ' ')}</div>
+          <button type="button" className="btn btn-ghost" onClick={() => setChangingPassword(true)}>
+            Change Password
+          </button>
           <button type="button" className="btn btn-ghost" onClick={signOut}>
             Sign out
           </button>
@@ -49,6 +55,7 @@ export function Layout() {
       <main className="main-content">
         <Outlet />
       </main>
+      {changingPassword && <ChangePasswordModal forced={false} onClose={() => setChangingPassword(false)} />}
     </div>
   )
 }

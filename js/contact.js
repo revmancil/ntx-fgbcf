@@ -65,3 +65,29 @@ const FALLBACK_EMAIL = 'info@ntxfullgospel.org'; // <-- change to the State offi
     showStatus('success', '<i class="fa-solid fa-envelope-open-text"></i> Your email app should open with your message ready to send. If it doesn’t, email us at <a href="mailto:' + FALLBACK_EMAIL + '">' + FALLBACK_EMAIL + '</a>.');
   });
 })();
+
+/**
+ * District Overseer contact lines — pulled from the live church directory
+ * (same is_district_overseer flag the home/leadership/churches pages use)
+ * instead of being hand-typed here, so a vacancy or a new appointment
+ * doesn't require remembering to also edit this page.
+ */
+(async function () {
+  'use strict';
+  const dallasEl = document.getElementById('contact-dallas-overseer');
+  const tarrantEl = document.getElementById('contact-tarrant-overseer');
+  if ((!dallasEl && !tarrantEl) || !window.NTX_DATA) return;
+
+  const { data: churches, error } = await window.NTX_DATA.getChurches();
+  if (error || !churches) return;
+
+  function overseerLine(county, el) {
+    const c = churches.find((ch) => ch.county === county && ch.is_district_overseer);
+    el.innerHTML = c
+      ? `${escapeHtml(county)} District Overseer ${escapeHtml(ntxLeaderName(c, false))}<br>${escapeHtml(c.name)}${c.city ? `, ${escapeHtml(c.city)}` : ''}`
+      : `${escapeHtml(county)} District Overseer: <em>Vacant</em>`;
+  }
+
+  if (dallasEl) overseerLine('Dallas', dallasEl);
+  if (tarrantEl) overseerLine('Tarrant', tarrantEl);
+})();

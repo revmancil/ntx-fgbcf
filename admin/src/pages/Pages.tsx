@@ -4,6 +4,8 @@ import { useToast } from '../context/ToastContext'
 import { useAuth } from '../context/AuthContext'
 import { ImageUploader } from '../components/ImageUploader'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { SchemaSectionForm } from '../components/SchemaSectionForm'
+import { getPageSchema } from '../lib/pageSchemas'
 import type { Page, PageBlock, PageBlockType } from '../types'
 
 const RESERVED_SLUGS = ['admin', 'api', 'login']
@@ -226,8 +228,27 @@ export function Pages() {
     setEditing({ ...editing, content })
   }
 
+  // Schema-driven pages (see lib/pageSchemas.ts) store one block per section,
+  // keyed by the section's schema key, instead of a freeform block list.
+  function sectionData(sectionKey: string): Record<string, unknown> {
+    if (!editing) return {}
+    const block = editing.content.find((b) => b.id === sectionKey)
+    return block ? (block as unknown as Record<string, unknown>) : {}
+  }
+
+  function updateSection(sectionKey: string, data: Record<string, unknown>) {
+    if (!editing) return
+    const content = [...editing.content]
+    const idx = content.findIndex((b) => b.id === sectionKey)
+    const nextBlock = { id: sectionKey, type: sectionKey, ...data } as PageBlock
+    if (idx === -1) content.push(nextBlock)
+    else content[idx] = nextBlock
+    setEditing({ ...editing, content })
+  }
+
   const sortedPages = [...pages].sort((a, b) => a.nav_order - b.nav_order)
   const visibleCount = pages.filter((p) => p.menu_visible).length
+  const editingSchema = editing ? getPageSchema(editing.slug) : null
 
   return (
     <div>
@@ -374,89 +395,107 @@ export function Pages() {
               />
             </label>
 
-            <h4>Content blocks</h4>
-            {editing.content.map((block, i) => (
-              <div key={block.id} className="block-editor-item">
-                <div className="block-editor-header">
-                  <span className="block-type-label">{block.type}</span>
-                  <div>
-                    <button type="button" className="btn-icon" disabled={i === 0} onClick={() => moveBlock(i, -1)}>
-                      ↑
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-icon"
-                      disabled={i === editing.content.length - 1}
-                      onClick={() => moveBlock(i, 1)}
-                    >
-                      ↓
-                    </button>
-                    <button type="button" className="btn-icon btn-icon-danger" onClick={() => removeBlock(i)}>
-                      ✕
-                    </button>
-                  </div>
-                </div>
-                {(block.type === 'heading' || block.type === 'paragraph') && (
-                  <textarea
-                    rows={block.type === 'heading' ? 1 : 3}
-                    value={(block.text as string) ?? ''}
-                    onChange={(e) => updateBlock(i, { text: e.target.value })}
+            {editingSchema ? (
+              <>
+                <h4>Page sections</h4>
+                {editingSchema.sections.map((section) => (
+                  <SchemaSectionForm
+                    key={section.key}
+                    schema={section}
+                    data={sectionData(section.key)}
+                    onChange={(data) => updateSection(section.key, data)}
+                    bucket="pages"
+                    pathPrefix={`${editing.slug}/${section.key}/`}
                   />
-                )}
-                {block.type === 'image' && (
-                  <>
-                    <ImageUploader
-                      bucket="pages"
-                      currentUrl={(block.url as string) || null}
-                      pathPrefix={`${editing.slug}/`}
-                      onUploaded={(url) => updateBlock(i, { url })}
-                    />
-                    <input
-                      placeholder="Alt text"
-                      value={(block.alt as string) ?? ''}
-                      onChange={(e) => updateBlock(i, { alt: e.target.value })}
-                    />
-                  </>
-                )}
-                {block.type === 'button' && (
-                  <>
-                    <input
-                      placeholder="Button text"
-                      value={(block.text as string) ?? ''}
-                      onChange={(e) => updateBlock(i, { text: e.target.value })}
-                    />
-                    <input
-                      placeholder="Link URL"
-                      value={(block.href as string) ?? ''}
-                      onChange={(e) => updateBlock(i, { href: e.target.value })}
-                    />
-                  </>
-                )}
-                {block.type === 'accordion' && (
-                  <>
-                    <input
-                      placeholder="Accordion title"
-                      value={(block.title as string) ?? ''}
-                      onChange={(e) => updateBlock(i, { title: e.target.value })}
-                    />
-                    <textarea
-                      rows={3}
-                      placeholder="Accordion body"
-                      value={(block.body as string) ?? ''}
-                      onChange={(e) => updateBlock(i, { body: e.target.value })}
-                    />
-                  </>
-                )}
-              </div>
-            ))}
+                ))}
+              </>
+            ) : (
+              <>
+                <h4>Content blocks</h4>
+                {editing.content.map((block, i) => (
+                  <div key={block.id} className="block-editor-item">
+                    <div className="block-editor-header">
+                      <span className="block-type-label">{block.type}</span>
+                      <div>
+                        <button type="button" className="btn-icon" disabled={i === 0} onClick={() => moveBlock(i, -1)}>
+                          ↑
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-icon"
+                          disabled={i === editing.content.length - 1}
+                          onClick={() => moveBlock(i, 1)}
+                        >
+                          ↓
+                        </button>
+                        <button type="button" className="btn-icon btn-icon-danger" onClick={() => removeBlock(i)}>
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+                    {(block.type === 'heading' || block.type === 'paragraph') && (
+                      <textarea
+                        rows={block.type === 'heading' ? 1 : 3}
+                        value={(block.text as string) ?? ''}
+                        onChange={(e) => updateBlock(i, { text: e.target.value })}
+                      />
+                    )}
+                    {block.type === 'image' && (
+                      <>
+                        <ImageUploader
+                          bucket="pages"
+                          currentUrl={(block.url as string) || null}
+                          pathPrefix={`${editing.slug}/`}
+                          onUploaded={(url) => updateBlock(i, { url })}
+                        />
+                        <input
+                          placeholder="Alt text"
+                          value={(block.alt as string) ?? ''}
+                          onChange={(e) => updateBlock(i, { alt: e.target.value })}
+                        />
+                      </>
+                    )}
+                    {block.type === 'button' && (
+                      <>
+                        <input
+                          placeholder="Button text"
+                          value={(block.text as string) ?? ''}
+                          onChange={(e) => updateBlock(i, { text: e.target.value })}
+                        />
+                        <input
+                          placeholder="Link URL"
+                          value={(block.href as string) ?? ''}
+                          onChange={(e) => updateBlock(i, { href: e.target.value })}
+                        />
+                      </>
+                    )}
+                    {block.type === 'accordion' && (
+                      <>
+                        <input
+                          placeholder="Accordion title"
+                          value={(block.title as string) ?? ''}
+                          onChange={(e) => updateBlock(i, { title: e.target.value })}
+                        />
+                        <textarea
+                          rows={3}
+                          placeholder="Accordion body"
+                          value={(block.body as string) ?? ''}
+                          onChange={(e) => updateBlock(i, { body: e.target.value })}
+                        />
+                      </>
+                    )}
+                  </div>
+                ))}
 
-            <div className="add-block-row">
-              {(['heading', 'paragraph', 'image', 'button', 'accordion'] as PageBlockType[]).map((t) => (
-                <button key={t} type="button" className="btn btn-secondary" onClick={() => addBlock(t)}>
-                  + {t}
-                </button>
-              ))}
-            </div>
+                <div className="add-block-row">
+                  {(['heading', 'paragraph', 'image', 'button', 'accordion'] as PageBlockType[]).map((t) => (
+                    <button key={t} type="button" className="btn btn-secondary" onClick={() => addBlock(t)}>
+                      + {t}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
 
             <div className="modal-actions">
               <button type="button" className="btn btn-ghost" onClick={() => setEditing(null)}>

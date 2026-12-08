@@ -65,15 +65,15 @@
       <div class="hero-bg" id="hero-bg" style="background-image:url('images/hero-congregation.jpg');" role="img" aria-label="Congregation with hands raised in worship under purple stage lighting"></div>
       <div class="container hero-grid">
         <div>
-          <span class="hero-kicker"><span class="dot"><i class="fa-solid fa-bolt"></i></span> Full Gospel Baptist Church Fellowship Int’l</span>
-          <h1>North Texas<br><span class="glow">State</span><br><em>Everybody Is Somebody</em></h1>
-          <p class="lead">
+          <span class="hero-kicker"><span class="dot"><i class="fa-solid fa-bolt"></i></span> <span data-edit="hero.kicker">Full Gospel Baptist Church Fellowship Int’l</span></span>
+          <h1><span data-edit="hero.heading_main">North Texas</span><br><span class="glow" data-edit="hero.heading_highlight">State</span><br><em data-edit="hero.heading_tagline">Everybody Is Somebody</em></h1>
+          <p class="lead" data-edit="hero.lead">
             A movement of Full Gospel Baptist churches across Dallas–Fort Worth and North Central Texas —
             Baptist in doctrine, Spirit‑filled in power, united under State Bishop Gregory L. Drake.
           </p>
           <div class="hero-actions">
-            <a href="churches.html" class="btn btn-gold"><i class="fa-solid fa-church"></i> Find a Church</a>
-            <a href="fellowship.html" class="btn btn-outline-light">The Fellowship <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="churches.html" class="btn btn-gold" data-edit-href="hero.button1_href"><i class="fa-solid fa-church"></i> <span data-edit="hero.button1_label">Find a Church</span></a>
+            <a href="fellowship.html" class="btn btn-outline-light" data-edit-href="hero.button2_href"><span data-edit="hero.button2_label">The Fellowship</span> <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
 
@@ -94,7 +94,7 @@
               <span class="video-placeholder-sub">Coming Soon</span>
             </div>
           </div>
-          <figcaption>A word from Bishop Gregory L. Drake</figcaption>
+          <figcaption data-edit="hero.video_caption">A word from Bishop Gregory L. Drake</figcaption>
         </figure>
       </div>
     </section>
@@ -102,12 +102,12 @@
     <!-- Stats band -->
     <section class="stats-band" id="stats-band" aria-label="State at a glance">
       <div class="container stats-band-inner">
-        <div class="stat"><strong id="stat-churches">—</strong><span>Churches</span></div>
-        <div class="stat"><strong>2</strong><span>Districts</span></div>
-        <div class="stat"><strong id="stat-cities">—</strong><span>Cities</span></div>
+        <div class="stat"><strong id="stat-churches">—</strong><span data-edit="stats.churches_label">Churches</span></div>
+        <div class="stat"><strong data-edit="stats.districts_value">2</strong><span data-edit="stats.districts_label">Districts</span></div>
+        <div class="stat"><strong id="stat-cities">—</strong><span data-edit="stats.cities_label">Cities</span></div>
         <p class="scripture">
-          “For where two or three are gathered together in my name, there am I in the midst of them.”
-          <cite>Matthew 18:20</cite>
+          “<span data-edit="stats.scripture_text">For where two or three are gathered together in my name, there am I in the midst of them.</span>”
+          <cite data-edit="stats.scripture_citation">Matthew 18:20</cite>
         </p>
       </div>
     </section>
@@ -117,17 +117,17 @@
       <div class="container">
         <div class="section-title-row reveal">
           <div class="section-head">
-            <p class="eyebrow">Spotlight</p>
-            <h2>What’s Happening in North Texas</h2>
-            <p>Upcoming conferences, retreats, and gatherings across the Fellowship and our districts.</p>
+            <p class="eyebrow" data-edit="spotlight_intro.eyebrow">Spotlight</p>
+            <h2 data-edit="spotlight_intro.heading">What’s Happening in North Texas</h2>
+            <p data-edit="spotlight_intro.paragraph">Upcoming conferences, retreats, and gatherings across the Fellowship and our districts.</p>
           </div>
           <div style="display:flex; gap:.75rem; flex-wrap:wrap;">
-            <a href="events.html" class="btn btn-outline">See All Events <i class="fa-solid fa-calendar-days"></i></a>
-            <a href="contact.html" class="btn btn-outline">Submit an Event <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="events.html" class="btn btn-outline" data-edit-href="spotlight_intro.button1_href"><span data-edit="spotlight_intro.button1_label">See All Events</span> <i class="fa-solid fa-calendar-days"></i></a>
+            <a href="contact.html" class="btn btn-outline" data-edit-href="spotlight_intro.button2_href"><span data-edit="spotlight_intro.button2_label">Submit an Event</span> <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
         <div class="events-spotlight" id="events-spotlight"></div>
-        <p class="muted" style="text-align:center; font-size:.85rem; margin-top:1.5rem;"><i class="fa-solid fa-expand"></i> Click any flyer to view it full size. Flyers rotate automatically — hover to pause.</p>
+        <p class="muted" style="text-align:center; font-size:.85rem; margin-top:1.5rem;"><i class="fa-solid fa-expand"></i> <span data-edit="spotlight_intro.caption">Click any flyer to view it full size. Flyers rotate automatically — hover to pause.</span></p>
       </div>
     </section>
 
@@ -135,29 +135,29 @@
     <section class="section section-alt" id="district-links" style="padding-top:0; padding-bottom:0;">
       <div class="container" style="padding:2.5rem 0;">
         <div class="spotlight-grid">
-          <a href="leadership.html" class="poster poster-bishop reveal">
-            <div class="poster-bg" style="background-image:url('images/bishop-drake-ministry.jpg');"></div>
-            <span class="poster-tag">State Bishop</span>
-            <div class="poster-big">Bishop<br>Drake</div>
-            <h3>Leading North Texas Forward</h3>
-            <p>Meet our State Bishop and the leadership team serving our districts and churches.</p>
-            <span class="poster-link">Meet the Leadership <i class="fa-solid fa-arrow-right"></i></span>
+          <a href="leadership.html" class="poster poster-bishop reveal" data-edit-href="posters.items.0.href">
+            <div class="poster-bg" style="background-image:url('images/bishop-drake-ministry.jpg');" data-edit-bg="posters.items.0.image"></div>
+            <span class="poster-tag" data-edit="posters.items.0.tag">State Bishop</span>
+            <div class="poster-big" data-edit="posters.items.0.big_text">Bishop<br>Drake</div>
+            <h3 data-edit="posters.items.0.heading">Leading North Texas Forward</h3>
+            <p data-edit="posters.items.0.body">Meet our State Bishop and the leadership team serving our districts and churches.</p>
+            <span class="poster-link"><span data-edit="posters.items.0.link_label">Meet the Leadership</span> <i class="fa-solid fa-arrow-right"></i></span>
           </a>
-          <a href="churches.html?district=dallas" class="poster poster-dallas reveal">
-            <div class="poster-bg" style="background-image:url('images/dallas-skyline.jpg');"></div>
-            <span class="poster-tag">District</span>
-            <div class="poster-big" style="color:var(--dallas);">Dallas</div>
-            <h3>Dallas County District</h3>
-            <p><strong style="color:#fff;">Dallas District Overseer — Vacant</strong><br><span id="spot-dallas-count">10</span> churches</p>
-            <span class="poster-link">View Churches <i class="fa-solid fa-arrow-right"></i></span>
+          <a href="churches.html?district=dallas" class="poster poster-dallas reveal" data-edit-href="posters.items.1.href">
+            <div class="poster-bg" style="background-image:url('images/dallas-skyline.jpg');" data-edit-bg="posters.items.1.image"></div>
+            <span class="poster-tag" data-edit="posters.items.1.tag">District</span>
+            <div class="poster-big" style="color:var(--dallas);" data-edit="posters.items.1.big_text">Dallas</div>
+            <h3 data-edit="posters.items.1.heading">Dallas County District</h3>
+            <p><strong style="color:#fff;" data-edit="posters.items.1.body">Dallas District Overseer — Vacant</strong><br><span id="spot-dallas-count">10</span> churches</p>
+            <span class="poster-link"><span data-edit="posters.items.1.link_label">View Churches</span> <i class="fa-solid fa-arrow-right"></i></span>
           </a>
-          <a href="churches.html?district=tarrant" class="poster poster-tarrant reveal">
-            <div class="poster-bg" style="background-image:url('images/fort-worth-skyline.jpg');"></div>
-            <span class="poster-tag">District</span>
-            <div class="poster-big" style="color:var(--tarrant);">Tarrant</div>
-            <h3>Tarrant County District</h3>
-            <p><strong style="color:#fff;">Tarrant District Overseer Elvis L. Bowman</strong><br><span id="spot-tarrant-count">9</span> churches</p>
-            <span class="poster-link">View Churches <i class="fa-solid fa-arrow-right"></i></span>
+          <a href="churches.html?district=tarrant" class="poster poster-tarrant reveal" data-edit-href="posters.items.2.href">
+            <div class="poster-bg" style="background-image:url('images/fort-worth-skyline.jpg');" data-edit-bg="posters.items.2.image"></div>
+            <span class="poster-tag" data-edit="posters.items.2.tag">District</span>
+            <div class="poster-big" style="color:var(--tarrant);" data-edit="posters.items.2.big_text">Tarrant</div>
+            <h3 data-edit="posters.items.2.heading">Tarrant County District</h3>
+            <p><strong style="color:#fff;" data-edit="posters.items.2.body">Tarrant District Overseer Elvis L. Bowman</strong><br><span id="spot-tarrant-count">9</span> churches</p>
+            <span class="poster-link"><span data-edit="posters.items.2.link_label">View Churches</span> <i class="fa-solid fa-arrow-right"></i></span>
           </a>
         </div>
       </div>
@@ -173,42 +173,42 @@
     <section class="section section-alt" id="bishop-welcome">
       <div class="container bishop-feature">
         <div class="bishop-portrait reveal">
-          <img src="images/bishop-drake-official.jpg" alt="Bishop Gregory L. Drake, North Texas State Bishop">
+          <img src="images/bishop-drake-official.jpg" alt="Bishop Gregory L. Drake, North Texas State Bishop" data-edit-src="bishop_welcome.image">
         </div>
         <div class="bishop-copy reveal">
-          <p class="eyebrow">A Word of Welcome</p>
-          <h2>Bishop Gregory L. Drake</h2>
-          <p class="role">State Bishop, North Texas • Senior Pastor, The Jubilee Church, DeSoto</p>
-          <p>
+          <p class="eyebrow" data-edit="bishop_welcome.eyebrow">A Word of Welcome</p>
+          <h2 data-edit="bishop_welcome.heading">Bishop Gregory L. Drake</h2>
+          <p class="role" data-edit="bishop_welcome.role_line">State Bishop, North Texas • Senior Pastor, The Jubilee Church, DeSoto</p>
+          <p data-edit="bishop_welcome.paragraph1">
             Welcome to the North Texas State of the Full Gospel Baptist Church Fellowship. We are a family of
             pastors, leaders, and congregations committed to preaching the full Gospel of Jesus Christ, equipping
             believers for ministry, and serving our communities with excellence.
           </p>
-          <p>
+          <p data-edit="bishop_welcome.paragraph2">
             Whether you are looking for a church home, seeking fellowship with like‑minded leaders, or simply
             want to learn more about who we are — you are somebody, and there is a place for you here.
           </p>
-          <blockquote>“Where everybody is somebody, and Jesus Christ is Lord.”</blockquote>
-          <a href="leadership.html" class="btn btn-pink">Meet Our Leadership <i class="fa-solid fa-arrow-right"></i></a>
+          <blockquote data-edit="bishop_welcome.quote">“Where everybody is somebody, and Jesus Christ is Lord.”</blockquote>
+          <a href="leadership.html" class="btn btn-pink" data-edit-href="bishop_welcome.button_href"><span data-edit="bishop_welcome.button_label">Meet Our Leadership</span> <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </section>
 
     <!-- Pillars (photo section) -->
-    <section class="section section-photo" id="pillars-section" style="background-image:url('images/conference-worship.jpg');">
+    <section class="section section-photo" id="pillars-section" style="background-image:url('images/conference-worship.jpg');" data-edit-bg="pillars.background_image">
       <div class="container">
         <div class="section-head center reveal">
-          <p class="eyebrow">Who We Are</p>
-          <h2>Baptist in Doctrine.<br>Full Gospel in Power.</h2>
-          <p style="color:#f3e6ff;">We embrace the historic Baptist faith while welcoming the full operation of the gifts of the Holy Spirit. <a href="fellowship.html">Learn more about the Fellowship <i class="fa-solid fa-arrow-right"></i></a></p>
+          <p class="eyebrow" data-edit="pillars.eyebrow">Who We Are</p>
+          <h2><span data-edit="pillars.heading_line1">Baptist in Doctrine.</span><br><span data-edit="pillars.heading_line2">Full Gospel in Power.</span></h2>
+          <p style="color:#f3e6ff;"><span data-edit="pillars.intro_text">We embrace the historic Baptist faith while welcoming the full operation of the gifts of the Holy Spirit.</span> <a href="fellowship.html"><span data-edit="pillars.intro_link_label">Learn more about the Fellowship</span> <i class="fa-solid fa-arrow-right"></i></a></p>
         </div>
         <div class="grid-3">
-          <article class="card reveal"><div class="feature-photo"><img src="images/the-word.jpg" alt="Open Bibles during a group Bible study"></div><h3>The Word</h3><p>The Bible is the inspired, infallible Word of God — our foundation for faith, doctrine, and daily living.</p></article>
-          <article class="card reveal"><div class="feature-photo"><img src="images/praise-dance.jpg" alt="Praise dance ministry performing on stage"></div><h3>The Spirit</h3><p>The baptism of the Holy Spirit and the active operation of spiritual gifts in the Church today.</p></article>
-          <article class="card reveal"><div class="feature-photo"><img src="images/worship-service.jpg" alt="Believer with hands raised in worship"></div><h3>Worship</h3><p>Liberty in worship — expressive, reverent praise that honors God and invites His presence.</p></article>
-          <article class="card reveal"><div class="feature-photo"><img src="images/fellowship-embrace.jpg" alt="Two church members embracing warmly"></div><h3>Fellowship</h3><p>Pastors and churches walking together in covenant relationship, accountability, and support.</p></article>
-          <article class="card reveal"><div class="feature-photo"><img src="images/equipping.jpg" alt="Bishop teaching a large gathered congregation"></div><h3>Equipping</h3><p>Training and developing leaders, ministers, and laity for effective ministry in the local church.</p></article>
-          <article class="card reveal"><div class="feature-photo"><img src="images/dallas-skyline.jpg" alt="Dallas skyline"></div><h3>Community</h3><p>Serving North Texas through outreach, compassion, and a visible witness of Christ’s love.</p></article>
+          <article class="card reveal"><div class="feature-photo"><img src="images/the-word.jpg" alt="Open Bibles during a group Bible study" data-edit-src="pillars.cards.0.image"></div><h3 data-edit="pillars.cards.0.title">The Word</h3><p data-edit="pillars.cards.0.description">The Bible is the inspired, infallible Word of God — our foundation for faith, doctrine, and daily living.</p></article>
+          <article class="card reveal"><div class="feature-photo"><img src="images/praise-dance.jpg" alt="Praise dance ministry performing on stage" data-edit-src="pillars.cards.1.image"></div><h3 data-edit="pillars.cards.1.title">The Spirit</h3><p data-edit="pillars.cards.1.description">The baptism of the Holy Spirit and the active operation of spiritual gifts in the Church today.</p></article>
+          <article class="card reveal"><div class="feature-photo"><img src="images/worship-service.jpg" alt="Believer with hands raised in worship" data-edit-src="pillars.cards.2.image"></div><h3 data-edit="pillars.cards.2.title">Worship</h3><p data-edit="pillars.cards.2.description">Liberty in worship — expressive, reverent praise that honors God and invites His presence.</p></article>
+          <article class="card reveal"><div class="feature-photo"><img src="images/fellowship-embrace.jpg" alt="Two church members embracing warmly" data-edit-src="pillars.cards.3.image"></div><h3 data-edit="pillars.cards.3.title">Fellowship</h3><p data-edit="pillars.cards.3.description">Pastors and churches walking together in covenant relationship, accountability, and support.</p></article>
+          <article class="card reveal"><div class="feature-photo"><img src="images/equipping.jpg" alt="Bishop teaching a large gathered congregation" data-edit-src="pillars.cards.4.image"></div><h3 data-edit="pillars.cards.4.title">Equipping</h3><p data-edit="pillars.cards.4.description">Training and developing leaders, ministers, and laity for effective ministry in the local church.</p></article>
+          <article class="card reveal"><div class="feature-photo"><img src="images/dallas-skyline.jpg" alt="Dallas skyline" data-edit-src="pillars.cards.5.image"></div><h3 data-edit="pillars.cards.5.title">Community</h3><p data-edit="pillars.cards.5.description">Serving North Texas through outreach, compassion, and a visible witness of Christ’s love.</p></article>
         </div>
       </div>
     </section>
@@ -217,9 +217,9 @@
     <section class="section" id="districts-section">
       <div class="container">
         <div class="section-head center reveal">
-          <p class="eyebrow">Our Two Districts</p>
-          <h2>One State. Two Districts.</h2>
-          <p>The North Texas State is organized into the Dallas County District and the Tarrant County District, each led by a District Overseer.</p>
+          <p class="eyebrow" data-edit="districts_intro.eyebrow">Our Two Districts</p>
+          <h2 data-edit="districts_intro.heading">One State. Two Districts.</h2>
+          <p data-edit="districts_intro.paragraph">The North Texas State is organized into the Dallas County District and the Tarrant County District, each led by a District Overseer.</p>
         </div>
         <div class="grid-2" id="district-cards"></div>
       </div>
@@ -230,11 +230,11 @@
       <div class="container">
         <div class="section-title-row reveal">
           <div class="section-head">
-            <p class="eyebrow">Our Churches</p>
-            <h2>Find a Church Near You</h2>
-            <p>From DeSoto to Fort Worth, McKinney to Waco — discover the congregations of the North Texas State.</p>
+            <p class="eyebrow" data-edit="featured_intro.eyebrow">Our Churches</p>
+            <h2 data-edit="featured_intro.heading">Find a Church Near You</h2>
+            <p data-edit="featured_intro.paragraph">From DeSoto to Fort Worth, McKinney to Waco — discover the congregations of the North Texas State.</p>
           </div>
-          <a href="churches.html" class="btn btn-pink">Full Directory <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="churches.html" class="btn btn-pink" data-edit-href="featured_intro.button1_href"><span data-edit="featured_intro.button1_label">Full Directory</span> <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         <div class="church-grid" id="featured-church-grid"></div>
       </div>
@@ -243,12 +243,12 @@
     <!-- CTA -->
     <section class="section section-purple cta-band" id="cta-section">
       <div class="container reveal">
-        <p class="eyebrow">Get Connected</p>
-        <h2>Join the Movement</h2>
-        <p>Are you a pastor or church interested in joining the Full Gospel Baptist Church Fellowship in North Texas? We would love to hear from you.</p>
+        <p class="eyebrow" data-edit="cta.eyebrow">Get Connected</p>
+        <h2 data-edit="cta.heading">Join the Movement</h2>
+        <p data-edit="cta.paragraph">Are you a pastor or church interested in joining the Full Gospel Baptist Church Fellowship in North Texas? We would love to hear from you.</p>
         <div class="btn-row">
-          <a href="contact.html" class="btn btn-gold"><i class="fa-solid fa-envelope"></i> Contact the State Office</a>
-          <a href="https://www.fullgospelbaptist.org" target="_blank" rel="noopener" class="btn btn-outline-light"><i class="fa-solid fa-globe"></i> FGBCF International</a>
+          <a href="contact.html" class="btn btn-gold" data-edit-href="cta.button1_href"><i class="fa-solid fa-envelope"></i> <span data-edit="cta.button1_label">Contact the State Office</span></a>
+          <a href="https://www.fullgospelbaptist.org" target="_blank" rel="noopener" class="btn btn-outline-light" data-edit-href="cta.button2_href"><i class="fa-solid fa-globe"></i> <span data-edit="cta.button2_label">FGBCF International</span></a>
         </div>
       </div>
     </section>
@@ -305,6 +305,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
   <script src="js/supabase-client.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/page-content.js"></script>
   <script src="js/home.js"></script>
   <script src="js/events.js"></script>
 

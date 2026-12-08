@@ -432,9 +432,9 @@ p { margin: 0 0 1rem; }
 .church-card h3 { font-size: 1.25rem; margin: 0; }
 .church-card h3 .aka { display: block; font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); font-size: .8rem; margin-top: .2rem; }
 .church-card .badge { flex: none; font-family: var(--font-head); font-size: .62rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: .3rem .6rem; border-radius: 999px; color: #1a0b2a; }
-.church-card .pastor { display: flex; align-items: center; gap: .6rem; color: var(--white); font-weight: 600; }
-.church-card .pastor i { color: var(--gold); }
-.church-card .pastor-photo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px var(--gold); }
+.church-card .pastor { display: flex; align-items: center; gap: .85rem; color: var(--white); font-weight: 600; }
+.church-card .pastor i { color: var(--gold); font-size: 1.8rem; width: 56px; text-align: center; flex: none; }
+.church-card .pastor-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 3px var(--gold); }
 .church-card .pastor small { display: block; font-weight: 500; color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: 1px; }
 .church-card .meta { display: flex; gap: .6rem; align-items: flex-start; color: var(--muted); font-size: .92rem; margin: 0; }
 .church-card .meta i { color: var(--pink); margin-top: .25rem; width: 16px; text-align: center; flex: none; }

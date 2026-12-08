@@ -54,3 +54,30 @@
     pastorWrap.innerHTML = pastors.map((c) => leaderCard(c, c.leader_role || '')).join('');
   }
 })();
+
+/**
+ * State Ministry Director photos — the cards themselves (name, role,
+ * sub-roles, church links) stay hand-authored in leadership.html since they
+ * change rarely, but a photo uploaded in the admin portal's Directors
+ * screen should still show up here. Matches each card to its directors row
+ * by name, since that's the one thing both sides already share.
+ */
+(async function () {
+  'use strict';
+  const cards = document.querySelectorAll('#state-directors .director-card');
+  if (!cards.length || !window.NTX_DATA) return;
+
+  const { data: directors, error } = await window.NTX_DATA.getDirectors();
+  if (error || !directors) return;
+
+  cards.forEach((card) => {
+    const nameEl = card.querySelector('h3');
+    const photoEl = card.querySelector('.director-photo');
+    if (!nameEl || !photoEl) return;
+    const match = directors.find((d) => d.name.trim() === nameEl.textContent.trim());
+    if (match && match.image_url) {
+      photoEl.classList.add('has-photo');
+      photoEl.innerHTML = `<img src="${escapeHtml(match.image_url)}" alt="${escapeHtml(match.name)}">`;
+    }
+  });
+})();

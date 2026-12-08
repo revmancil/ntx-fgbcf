@@ -353,9 +353,11 @@ p { margin: 0 0 1rem; }
 
 /* ---------- State Ministry Directors ---------- */
 .director-card { text-align: center; }
-.director-photo { aspect-ratio: 1 / 1; max-width: 140px; margin: 0 auto 1.1rem; border-radius: 50%; background: var(--bg-2); border: 2px dashed var(--line); display: grid; place-items: center; color: var(--muted); }
+.director-photo { aspect-ratio: 1 / 1; max-width: 140px; margin: 0 auto 1.1rem; border-radius: 50%; background: var(--bg-2); border: 2px dashed var(--line); display: grid; place-items: center; color: var(--muted); overflow: hidden; }
 .director-photo i { font-size: 2.4rem; margin-bottom: .4rem; }
 .director-photo span { display: block; font-family: var(--font-head); font-size: .62rem; letter-spacing: 1.5px; text-transform: uppercase; }
+.director-photo.has-photo { border-style: solid; border-color: var(--gold); background: none; }
+.director-photo.has-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 .director-card h3 { font-size: 1.2rem; margin-bottom: .15rem; }
 .director-card .leader-role { font-family: var(--font-head); font-size: .72rem; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: 700; margin-bottom: 0; }
 .director-subroles { list-style: none; padding: 1rem 0 0; margin: 1rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .6rem; text-align: left; }

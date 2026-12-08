@@ -23,6 +23,7 @@
       getEvents: () => Promise.resolve({ data: null, error: new Error('Supabase JS not loaded') }),
       getPages: () => Promise.resolve({ data: null, error: new Error('Supabase JS not loaded') }),
       getSiteSetting: () => Promise.resolve({ data: null, error: new Error('Supabase JS not loaded') }),
+      getDirectors: () => Promise.resolve({ data: null, error: new Error('Supabase JS not loaded') }),
     };
     return;
   }
@@ -39,6 +40,8 @@
     getPages: () => client.from('pages').select('slug, title, hero_image_url, menu_visible, nav_order'),
     /** A single site_settings value by key (e.g. 'ticker_messages'). */
     getSiteSetting: (key) => client.from('site_settings').select('value').eq('key', key).maybeSingle(),
+    /** State Ministry Directors (name/bio/image_url). */
+    getDirectors: () => client.from('directors').select('name, bio, image_url'),
   };
 
   /**

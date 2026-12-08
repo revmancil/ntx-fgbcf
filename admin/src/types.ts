@@ -75,7 +75,11 @@ export type PageBlockType = 'heading' | 'paragraph' | 'image' | 'button' | 'acco
 
 export interface PageBlock {
   id: string
-  type: PageBlockType
+  // PageBlockType for the generic block editor; a schema-driven page (see
+  // lib/pageSchemas.ts) instead uses its section keys here (e.g. 'hero',
+  // 'stats') — a string, not the narrower PageBlockType, since nothing in
+  // the database enforces this beyond "valid JSON" either way.
+  type: PageBlockType | string
   // Shape depends on `type`: heading/paragraph use `text`, image uses
   // `url` + `alt`, button uses `text` + `href`, accordion uses `title` +
   // `body`. Kept loose here since this is editor-side content, not a

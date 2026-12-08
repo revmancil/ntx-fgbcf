@@ -24,6 +24,7 @@
       getPages: () => Promise.resolve({ data: null, error: new Error('Supabase JS not loaded') }),
       getSiteSetting: () => Promise.resolve({ data: null, error: new Error('Supabase JS not loaded') }),
       getDirectors: () => Promise.resolve({ data: null, error: new Error('Supabase JS not loaded') }),
+      getPageContent: () => Promise.resolve({ data: null, error: new Error('Supabase JS not loaded') }),
     };
     return;
   }
@@ -42,6 +43,8 @@
     getSiteSetting: (key) => client.from('site_settings').select('value').eq('key', key).maybeSingle(),
     /** State Ministry Directors (name/bio/image_url). */
     getDirectors: () => client.from('directors').select('name, bio, image_url'),
+    /** A page's editable section content (see admin/src/lib/pageSchemas.ts). */
+    getPageContent: (slug) => client.from('pages').select('content').eq('slug', slug).maybeSingle(),
   };
 
   /**
